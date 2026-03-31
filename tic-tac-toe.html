@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tic Tac Toe ✦</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap');
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --x-color: #a78bfa;
+      --o-color: #34d399;
+      --bg: #0a0a0f;
+      --card: rgba(255,255,255,0.04);
+      --border: rgba(255,255,255,0.08);
+      --text: #f1f5f9;
+      --muted: #64748b;
+    }
+
+    body {
+      font-family: 'Space Grotesk', sans-serif;
+      background: var(--bg);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      color: var(--text);
+    }
+
+    /* Animated background */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 80% 60% at 20% 20%, rgba(167,139,250,0.12) 0%, transparent 60%),
+        radial-gradient(ellipse 60% 50% at 80% 80%, rgba(52,211,153,0.10) 0%, transparent 60%),
+        radial-gradient(ellipse 40% 40% at 50% 50%, rgba(96,165,250,0.06) 0%, transparent 70%);
+      pointer-events: none;
+      animation: bgPulse 8s ease-in-out infinite alternate;
+    }
+
+    @keyframes bgPulse {
+      0%   { opacity: 0.7; }
+      100% { opacity: 1; }
+    }
+
+    /* Floating particles */
+    .particles {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .particle {
+      position: absolute;
+      border-radius: 50%;
+      animation: float linear infinite;
+      opacity: 0;
+    }
+    @keyframes float {
+      0%   { transform: translateY(100vh) scale(0); opacity: 0; }
+      10%  { opacity: 0.6; }
+      90%  { opacity: 0.3; }
+      100% { transform: translateY(-10vh) scale(1); opacity: 0; }
+    }
+
+    .wrapper {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 28px;
+      padding: 24px;
+    }
+
+    /* Header */
+    .header {
+      text-align: center;
+    }
+    .title {
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      background: linear-gradient(135deg, #a78bfa 0%, #60a5fa 40%, #34d399 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .subtitle {
+      font-size: 0.85rem;
+      color: var(--muted);
+      font-weight: 400;
+      margin-top: 4px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    /* Score board */
+    .scoreboard {
+      display: flex;
+      gap: 16px;
+      align-items: center;
+    }
+    .score-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px 24px;
+      text-align: center;
+      backdrop-filter: blur(20px);
+      transition: all 0.3s ease;
+      min-width: 90px;
+    }
+    .score-card.active-x { border-color: rgba(167,139,250,0.5); box-shadow: 0 0 24px rgba(167,139,250,0.15); }
+    .score-card.active-o { border-color: rgba(52,211,153,0.5); box-shadow: 0 0 24px rgba(52,211,153,0.15); }
+    .score-label {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    .score-value {
+      font-size: 1.8rem;
+      font-weight: 700;
+    }
+    .score-card:first-child .score-value { color: var(--x-color); }
+    .score-card:last-child  .score-value { color: var(--o-color); }
+    .score-divider {
+      font-size: 1.5rem;
+      color: var(--border);
+      font-weight: 300;
+    }
+
+    /* Turn indicator */
+    .turn-indicator {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 100px;
+      padding: 8px 20px;
+      backdrop-filter: blur(20px);
+      font-size: 0.875rem;
+      font-weight: 500;
+      transition: all 0.4s ease;
+    }
+    .turn-dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      animation: pulse 1.5s ease-in-out infinite;
+    }
+    .turn-x .turn-dot { background: var(--x-color); }
+    .turn-o .turn-dot { background: var(--o-color); }
+    .turn-x { border-color: rgba(167,139,250,0.3); }
+    .turn-o { border-color: rgba(52,211,153,0.3); }
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50%       { transform: scale(1.5); opacity: 0.6; }
+    }
+
+    /* Board */
+    .board-container {
+      position: relative;
+    }
+    .board {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      padding: 20px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      backdrop-filter: blur(20px);
+      box-shadow:
+        0 0 0 1px rgba(255,255,255,0.02),
+        0 32px 64px rgba(0,0,0,0.5);
+    }
+
+    .cell {
+      width: clamp(90px, 22vw, 130px);
+      height: clamp(90px, 22vw, 130px);
+      background: rgba(255,255,255,0.03);
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      transition: border-color 0.25s ease, transform 0.15s ease, box-shadow 0.25s ease;
+    }
+    .cell:hover:not(.taken) {
+      border-color: rgba(255,255,255,0.18);
+      transform: scale(1.03);
+      box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+    }
+    .cell:active:not(.taken) {
+      transform: scale(0.97);
+    }
+    .cell.taken { cursor: default; }
+
+    /* Ripple effect */
+    .cell::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+    .cell.x-cell { border-color: rgba(167,139,250,0.35); }
+    .cell.o-cell { border-color: rgba(52,211,153,0.35); }
+    .cell.x-cell::after { background: radial-gradient(circle, rgba(167,139,250,0.1), transparent 70%); opacity: 1; }
+    .cell.o-cell::after { background: radial-gradient(circle, rgba(52,211,153,0.1),  transparent 70%); opacity: 1; }
+
+    /* Winning cells */
+    .cell.winning {
+      animation: winPulse 0.5s ease forwards;
+    }
+    .cell.x-cell.winning { border-color: var(--x-color); box-shadow: 0 0 30px rgba(167,139,250,0.4); }
+    .cell.o-cell.winning { border-color: var(--o-color); box-shadow: 0 0 30px rgba(52,211,153,0.4); }
+    @keyframes winPulse {
+      0%   { transform: scale(1); }
+      40%  { transform: scale(1.08); }
+      100% { transform: scale(1.04); }
+    }
+
+    /* X and O symbols */
+    .symbol {
+      width: 55%;
+      height: 55%;
+      position: relative;
+      z-index: 1;
+      animation: popIn 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+    @keyframes popIn {
+      0%   { transform: scale(0) rotate(-15deg); opacity: 0; }
+      100% { transform: scale(1) rotate(0deg);   opacity: 1; }
+    }
+
+    .x-symbol { stroke: var(--x-color); stroke-width: 8; fill: none; stroke-linecap: round; }
+    .o-symbol { stroke: var(--o-color); stroke-width: 8; fill: none; stroke-dasharray: 200; stroke-dashoffset: 200; animation: popIn 0.3s ease forwards, drawCircle 0.5s ease 0.1s forwards; }
+    @keyframes drawCircle {
+      to { stroke-dashoffset: 0; }
+    }
+
+    /* Result overlay */
+    .result-overlay {
+      position: absolute;
+      inset: 0;
+      border-radius: 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      backdrop-filter: blur(12px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.4s ease;
+      z-index: 10;
+    }
+    .result-overlay.show {
+      opacity: 1;
+      pointer-events: all;
+    }
+    .result-overlay.win-x  { background: rgba(167,139,250,0.15); }
+    .result-overlay.win-o  { background: rgba(52,211,153,0.15); }
+    .result-overlay.draw   { background: rgba(100,116,139,0.2); }
+    .result-emoji { font-size: 3rem; animation: bounce 0.6s cubic-bezier(0.34,1.56,0.64,1) forwards; }
+    .result-text  { font-size: 1.4rem; font-weight: 700; letter-spacing: -0.02em; }
+    .result-overlay.win-x .result-text { color: var(--x-color); }
+    .result-overlay.win-o .result-text { color: var(--o-color); }
+    .result-overlay.draw  .result-text { color: var(--muted); }
+    @keyframes bounce {
+      0%   { transform: scale(0) translateY(20px); }
+      100% { transform: scale(1) translateY(0); }
+    }
+
+    /* Buttons */
+    .actions {
+      display: flex;
+      gap: 12px;
+    }
+    .btn {
+      padding: 12px 28px;
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1.5px solid var(--border);
+      transition: all 0.2s ease;
+      letter-spacing: 0.02em;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, rgba(167,139,250,0.2), rgba(52,211,153,0.15));
+      color: var(--text);
+      border-color: rgba(167,139,250,0.3);
+    }
+    .btn-primary:hover {
+      background: linear-gradient(135deg, rgba(167,139,250,0.35), rgba(52,211,153,0.25));
+      box-shadow: 0 8px 24px rgba(167,139,250,0.2);
+      transform: translateY(-1px);
+    }
+    .btn-secondary {
+      background: var(--card);
+      color: var(--muted);
+      backdrop-filter: blur(10px);
+    }
+    .btn-secondary:hover {
+      color: var(--text);
+      border-color: rgba(255,255,255,0.15);
+      transform: translateY(-1px);
+    }
+    .btn:active { transform: translateY(0) scale(0.98); }
+
+    /* Draws counter */
+    .draws-label {
+      font-size: 0.75rem;
+      color: var(--muted);
+      text-align: center;
+    }
+    .draws-label span { color: rgba(255,255,255,0.5); font-weight: 600; }
+  </style>
+</head>
+<body>
+
+<div class="particles" id="particles"></div>
+
+<div class="wrapper">
+  <div class="header">
+    <h1 class="title">TIC TAC TOE</h1>
+    <p class="subtitle">Two Players · Local</p>
+  </div>
+
+  <div class="scoreboard">
+    <div class="score-card active-x" id="scoreX">
+      <div class="score-label">Player X</div>
+      <div class="score-value" id="xScore">0</div>
+    </div>
+    <div class="score-divider">·</div>
+    <div class="score-card" id="scoreO">
+      <div class="score-label">Player O</div>
+      <div class="score-value" id="oScore">0</div>
+    </div>
+  </div>
+
+  <div class="turn-indicator turn-x" id="turnIndicator">
+    <div class="turn-dot"></div>
+    <span id="turnText">Player X's turn</span>
+  </div>
+
+  <div class="board-container">
+    <div class="board" id="board">
+      <div class="cell" data-index="0"></div>
+      <div class="cell" data-index="1"></div>
+      <div class="cell" data-index="2"></div>
+      <div class="cell" data-index="3"></div>
+      <div class="cell" data-index="4"></div>
+      <div class="cell" data-index="5"></div>
+      <div class="cell" data-index="6"></div>
+      <div class="cell" data-index="7"></div>
+      <div class="cell" data-index="8"></div>
+    </div>
+
+    <div class="result-overlay" id="resultOverlay">
+      <div class="result-emoji" id="resultEmoji">🎉</div>
+      <div class="result-text" id="resultText">Player X Wins!</div>
+    </div>
+  </div>
+
+  <div class="actions">
+    <button class="btn btn-primary" id="restartBtn">New Game</button>
+    <button class="btn btn-secondary" id="resetScoreBtn">Reset Score</button>
+  </div>
+
+  <div class="draws-label">Draws: <span id="drawsCount">0</span></div>
+</div>
+
+<script>
+  // ── Particles ──────────────────────────────────────────────────
+  const particlesEl = document.getElementById('particles');
+  const colors = ['#a78bfa','#34d399','#60a5fa','#f472b6'];
+  for (let i = 0; i < 30; i++) {
+    const p = document.createElement('div');
+    p.className = 'particle';
+    const size = Math.random() * 4 + 2;
+    p.style.cssText = `
+      width:${size}px; height:${size}px;
+      left:${Math.random()*100}%;
+      background:${colors[Math.floor(Math.random()*colors.length)]};
+      animation-duration:${Math.random()*15+10}s;
+      animation-delay:${Math.random()*10}s;
+    `;
+    particlesEl.appendChild(p);
+  }
+
+  // ── Game State ─────────────────────────────────────────────────
+  const WIN_COMBOS = [
+    [0,1,2],[3,4,5],[6,7,8],
+    [0,3,6],[1,4,7],[2,5,8],
+    [0,4,8],[2,4,6]
+  ];
+
+  let board     = Array(9).fill(null);
+  let current   = 'X';
+  let gameOver  = false;
+  let scores    = { X:0, O:0, draws:0 };
+
+  // ── DOM ────────────────────────────────────────────────────────
+  const cells        = document.querySelectorAll('.cell');
+  const turnIndicator = document.getElementById('turnIndicator');
+  const turnText      = document.getElementById('turnText');
+  const resultOverlay = document.getElementById('resultOverlay');
+  const resultEmoji   = document.getElementById('resultEmoji');
+  const resultTextEl  = document.getElementById('resultText');
+  const xScoreEl      = document.getElementById('xScore');
+  const oScoreEl      = document.getElementById('oScore');
+  const drawsCountEl  = document.getElementById('drawsCount');
+  const scoreXCard    = document.getElementById('scoreX');
+  const scoreOCard    = document.getElementById('scoreO');
+
+  function updateTurnUI() {
+    if (current === 'X') {
+      turnIndicator.className = 'turn-indicator turn-x';
+      turnText.textContent = "Player X's turn";
+      scoreXCard.className = 'score-card active-x';
+      scoreOCard.className = 'score-card';
+    } else {
+      turnIndicator.className = 'turn-indicator turn-o';
+      turnText.textContent = "Player O's turn";
+      scoreOCard.className = 'score-card active-o';
+      scoreXCard.className = 'score-card';
+    }
+  }
+
+  function makeSymbol(player) {
+    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    svg.setAttribute('viewBox', '0 0 100 100');
+    svg.classList.add('symbol');
+    if (player === 'X') {
+      const line1 = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+      line1.setAttribute('x1','20'); line1.setAttribute('y1','20');
+      line1.setAttribute('x2','80'); line1.setAttribute('y2','80');
+      line1.classList.add('x-symbol');
+      const line2 = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+      line2.setAttribute('x1','80'); line2.setAttribute('y1','20');
+      line2.setAttribute('x2','20'); line2.setAttribute('y2','80');
+      line2.classList.add('x-symbol');
+      svg.appendChild(line1);
+      svg.appendChild(line2);
+    } else {
+      const circle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+      circle.setAttribute('cx','50'); circle.setAttribute('cy','50'); circle.setAttribute('r','32');
+      circle.classList.add('o-symbol');
+      svg.appendChild(circle);
+    }
+    return svg;
+  }
+
+  function checkWin() {
+    for (const combo of WIN_COMBOS) {
+      const [a,b,c] = combo;
+      if (board[a] && board[a] === board[b] && board[a] === board[c]) {
+        return { winner: board[a], combo };
+      }
+    }
+    if (board.every(c => c !== null)) return { winner: null, combo: null, draw: true };
+    return null;
+  }
+
+  function handleClick(e) {
+    const idx = parseInt(e.currentTarget.dataset.index);
+    if (board[idx] || gameOver) return;
+
+    board[idx] = current;
+    const cell = cells[idx];
+    cell.classList.add('taken', `${current.toLowerCase()}-cell`);
+    cell.appendChild(makeSymbol(current));
+
+    const result = checkWin();
+    if (result) {
+      gameOver = true;
+      if (result.draw) {
+        scores.draws++;
+        drawsCountEl.textContent = scores.draws;
+        showResult('draw', '🤝', "It's a Draw!");
+      } else {
+        result.combo.forEach(i => cells[i].classList.add('winning'));
+        scores[result.winner]++;
+        xScoreEl.textContent = scores.X;
+        oScoreEl.textContent = scores.O;
+        const emoji = result.winner === 'X' ? '🎉' : '✨';
+        showResult(`win-${result.winner.toLowerCase()}`, emoji, `Player ${result.winner} Wins!`);
+      }
+    } else {
+      current = current === 'X' ? 'O' : 'X';
+      updateTurnUI();
+    }
+  }
+
+  function showResult(cls, emoji, text) {
+    resultOverlay.className = `result-overlay ${cls}`;
+    resultEmoji.textContent  = emoji;
+    resultTextEl.textContent = text;
+    setTimeout(() => resultOverlay.classList.add('show'), 50);
+    turnIndicator.style.opacity = '0.3';
+  }
+
+  function newGame() {
+    board    = Array(9).fill(null);
+    gameOver = false;
+    resultOverlay.className = 'result-overlay';
+    turnIndicator.style.opacity = '1';
+    cells.forEach(cell => {
+      cell.className = 'cell';
+      cell.innerHTML = '';
+    });
+    updateTurnUI();
+  }
+
+  // ── Events ─────────────────────────────────────────────────────
+  cells.forEach(c => c.addEventListener('click', handleClick));
+
+  document.getElementById('restartBtn').addEventListener('click', newGame);
+  document.getElementById('resetScoreBtn').addEventListener('click', () => {
+    scores = { X:0, O:0, draws:0 };
+    xScoreEl.textContent = '0';
+    oScoreEl.textContent = '0';
+    drawsCountEl.textContent = '0';
+    newGame();
+  });
+
+  // ── Init ───────────────────────────────────────────────────────
+  updateTurnUI();
+</script>
+</body>
+</html>
