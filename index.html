@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AQUA — Cocktail Bar &amp; Sound System</title>
+<meta name="description" content="AQUA — коктейльный бар с фирменной пиксельной графикой. Авторские коктейли, музыкальная программа, бронирование столиков.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Crect width='8' height='8' fill='%230b0a09'/%3E%3Crect x='2' y='1' width='2' height='2' fill='%23e8a33d'/%3E%3Crect x='1' y='3' width='4' height='2' fill='%23e8a33d'/%3E%3Crect x='2' y='5' width='2' height='2' fill='%23e8a33d'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;700;900&family=JetBrains+Mono:wght@400;700&family=Press+Start+2P&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="scanlines"></div>
+
+<header class="site-header" id="site-header">
+  <a href="#top" class="brand">
+    <svg viewBox="0 0 8 8" shape-rendering="crispEdges"><rect x="2" y="1" width="2" height="2" fill="#e8a33d"/><rect x="1" y="3" width="4" height="2" fill="#e8a33d"/><rect x="2" y="5" width="2" height="2" fill="#e8a33d"/></svg>
+    AQUA
+  </a>
+  <button class="nav-toggle" id="nav-toggle" aria-label="Menu">☰</button>
+  <nav class="site-nav" id="site-nav">
+    <a href="#about">О нас</a>
+    <a href="#menu">Бар</a>
+    <a href="#events">Программа</a>
+    <a href="#gallery">Интерьер</a>
+    <a href="#contact">Контакты</a>
+  </nav>
+</header>
+
+<main id="top">
+
+  <section class="hero" id="hero">
+
+    <div class="hero-layer hero-stars" id="hero-stars">
+      <span style="top:8%;left:6%;animation-delay:0.2s;"></span>
+      <span style="top:14%;left:18%;animation-delay:1.4s;"></span>
+      <span style="top:5%;left:30%;animation-delay:0.7s;"></span>
+      <span style="top:22%;left:42%;animation-delay:2.1s;"></span>
+      <span style="top:10%;left:55%;animation-delay:0.4s;"></span>
+      <span style="top:28%;left:68%;animation-delay:1.8s;"></span>
+      <span style="top:16%;left:80%;animation-delay:1.1s;"></span>
+      <span style="top:6%;left:92%;animation-delay:0.9s;"></span>
+      <span style="top:34%;left:12%;animation-delay:2.4s;"></span>
+      <span style="top:38%;left:60%;animation-delay:1.6s;"></span>
+      <span style="top:2%;left:70%;animation-delay:0.3s;"></span>
+      <span style="top:20%;left:88%;animation-delay:2.8s;"></span>
+    </div>
+
+    <svg class="hero-layer hero-moon" viewBox="0 0 18 18" shape-rendering="crispEdges">
+      <rect x="5" y="1" width="8" height="1" fill="#eee7da"/>
+      <rect x="3" y="2" width="2" height="1" fill="#eee7da"/>
+      <rect x="13" y="2" width="2" height="1" fill="#eee7da"/>
+      <rect x="2" y="3" width="14" height="12" fill="#eee7da"/>
+      <rect x="3" y="15" width="12" height="1" fill="#eee7da"/>
+      <rect x="5" y="16" width="8" height="1" fill="#eee7da"/>
+      <rect x="9" y="4" width="3" height="3" fill="#b8b0a0"/>
+      <rect x="5" y="8" width="2" height="2" fill="#b8b0a0"/>
+      <rect x="11" y="10" width="3" height="2" fill="#b8b0a0"/>
+      <rect x="6" y="12" width="2" height="2" fill="#b8b0a0"/>
+    </svg>
+
+    <div class="hero-layer hero-skyline">
+      <svg viewBox="0 0 320 40" preserveAspectRatio="none" shape-rendering="crispEdges">
+        <rect x="0" y="18" width="18" height="22" fill="#171025"/>
+        <rect x="20" y="8" width="14" height="32" fill="#171025"/>
+        <rect x="36" y="22" width="16" height="18" fill="#171025"/>
+        <rect x="54" y="4" width="12" height="36" fill="#171025"/>
+        <rect x="68" y="16" width="20" height="24" fill="#171025"/>
+        <rect x="90" y="26" width="14" height="14" fill="#171025"/>
+        <rect x="106" y="10" width="16" height="30" fill="#171025"/>
+        <rect x="124" y="20" width="18" height="20" fill="#171025"/>
+        <rect x="144" y="2" width="12" height="38" fill="#171025"/>
+        <rect x="158" y="24" width="20" height="16" fill="#171025"/>
+        <rect x="180" y="12" width="14" height="28" fill="#171025"/>
+        <rect x="196" y="20" width="16" height="20" fill="#171025"/>
+        <rect x="214" y="6" width="12" height="34" fill="#171025"/>
+        <rect x="228" y="24" width="18" height="16" fill="#171025"/>
+        <rect x="248" y="14" width="14" height="26" fill="#171025"/>
+        <rect x="264" y="22" width="20" height="18" fill="#171025"/>
+        <rect x="286" y="8" width="12" height="32" fill="#171025"/>
+        <rect x="300" y="20" width="20" height="20" fill="#171025"/>
+      </svg>
+    </div>
+
+    <div class="hero-layer hero-facade">
+      <svg class="facade-lights" viewBox="0 0 320 10" preserveAspectRatio="none" shape-rendering="crispEdges">
+        <rect x="10" y="4" width="300" height="1" fill="#0a0706"/>
+        <rect x="15" y="2" width="4" height="4" fill="#e8a33d" class="bulb"/>
+        <rect x="45" y="2" width="4" height="4" fill="#e8a33d" class="bulb"/>
+        <rect x="75" y="2" width="4" height="4" fill="#e8a33d" class="bulb"/>
+        <rect x="105" y="2" width="4" height="4" fill="#e8a33d" class="bulb"/>
+        <rect x="135" y="2" width="4" height="4" fill="#e8a33d" class="bulb"/>
+        <rect x="165" y="2" width="4" height="4" fill="#e8a33d" class="bulb"/>
+        <rect x="195" y="2" width="4" height="4" fill="#e8a33d" class="bulb"/>
+        <rect x="225" y="2" width="4" height="4" fill="#e8a33d" class="bulb"/>
+        <rect x="255" y="2" width="4" height="4" fill="#e8a33d" class="bulb"/>
+        <rect x="285" y="2" width="4" height="4" fill="#e8a33d" class="bulb"/>
+      </svg>
+      <canvas class="facade-building" data-sprite="heroFacade" data-scale="fill"></canvas>
+      <canvas class="hero-sign" data-sprite="heroSign" data-scale="4"></canvas>
+    </div>
+
+    <canvas id="hero-fireflies"></canvas>
+
+    <div class="hero-content">
+      <p class="kicker">COCKTAIL BAR &amp; SOUND SYSTEM</p>
+      <h1 class="wordmark" id="wordmark">
+        <span class="wordmark-ghost" id="wordmark-ghost"><canvas></canvas></span>
+        <span class="wordmark-main">AQUA</span>
+      </h1>
+      <p class="hero-sub" id="typewriter"></p>
+      <div class="hero-cta">
+        <a href="#menu" class="btn-line">Барная карта</a>
+        <a href="#contact" class="btn-line btn-line-accent">Забронировать столик</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="hero-ticker">
+    <div class="ticker-track">
+      <span>ПЯТНИЦА — <b>DJ BATTLE</b> &nbsp;·&nbsp; СУББОТА — <b>ГОСТЕВОЙ ХЕДЛАЙНЕР</b> &nbsp;·&nbsp; БРОНИРОВАНИЕ СТОЛИКОВ ОТКРЫТО &nbsp;·&nbsp; 21+ ONLY &nbsp;·&nbsp; ПЯТНИЦА — <b>DJ BATTLE</b> &nbsp;·&nbsp; СУББОТА — <b>ГОСТЕВОЙ ХЕДЛАЙНЕР</b> &nbsp;·&nbsp; БРОНИРОВАНИЕ СТОЛИКОВ ОТКРЫТО &nbsp;·&nbsp; 21+ ONLY &nbsp;·&nbsp;</span>
+    </div>
+  </div>
+
+  <section class="section about" id="about">
+    <div class="section-head">
+      <span class="section-num">01</span>
+      <h2 class="section-title">О нас</h2>
+    </div>
+    <div class="about-grid">
+      <div class="about-frame reveal">
+        <canvas data-sprite="aboutScene" data-scale="6"></canvas>
+      </div>
+      <div class="about-text">
+        <p class="lede reveal" id="about-lede"></p>
+        <ul class="about-stats">
+          <li class="reveal"><span class="stat-num">08</span><span class="stat-label">лет на районе</span></li>
+          <li class="reveal"><span class="stat-num">42</span><span class="stat-label">позиции в баре</span></li>
+          <li class="reveal"><span class="stat-num">120</span><span class="stat-label">мест в зале</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section menu" id="menu">
+    <div class="section-head">
+      <span class="section-num">02</span>
+      <h2 class="section-title">Барная карта</h2>
+    </div>
+    <div class="menu-list">
+
+      <article class="menu-row reveal">
+        <div class="menu-icon">
+          <canvas data-sprite="aquaStrike"></canvas>
+        </div>
+        <div class="menu-row-main"><h3>Aqua Strike</h3><p>Джин, лайм, тоник, ледяной кюрасао</p></div>
+        <div class="menu-row-price">420 ₽</div>
+      </article>
+
+      <article class="menu-row reveal">
+        <div class="menu-icon">
+          <canvas data-sprite="fatalitySour"></canvas>
+        </div>
+        <div class="menu-row-main"><h3>Fatality Sour</h3><p>Бурбон, лимон, гренадин, дымная пена</p></div>
+        <div class="menu-row-price">480 ₽</div>
+      </article>
+
+      <article class="menu-row reveal">
+        <div class="menu-icon">
+          <canvas data-sprite="pixelMojito"></canvas>
+        </div>
+        <div class="menu-row-main"><h3>Pixel Mojito</h3><p>Ром, мята, лайм, содовая</p></div>
+        <div class="menu-row-price">390 ₽</div>
+      </article>
+
+      <article class="menu-row reveal">
+        <div class="menu-icon">
+          <canvas data-sprite="goldenCombo"></canvas>
+        </div>
+        <div class="menu-row-main"><h3>Golden Combo</h3><p>Виски, мёд, апельсин, дымный биттер</p></div>
+        <div class="menu-row-price">510 ₽</div>
+      </article>
+
+    </div>
+  </section>
+
+  <section class="section events" id="events">
+    <div class="section-head">
+      <span class="section-num">03</span>
+      <h2 class="section-title">Программа недели</h2>
+    </div>
+    <p class="events-hint">Нажмите на день, чтобы увидеть подробности</p>
+    <div class="week-list" id="week-list">
+      <button class="week-row" data-title="TRAINING MODE" data-desc="Тихий вечер, авторские коктейли и виниловый джаз.">
+        <span class="week-day">Понедельник</span><span class="week-name">Training Mode</span><span class="week-arrow">→</span>
+      </button>
+      <button class="week-row" data-title="QUIZ NIGHT" data-desc="Квиз-баттл, команды по 4 человека, призовой фонд от бара.">
+        <span class="week-day">Вторник</span><span class="week-name">Quiz Night</span><span class="week-arrow">→</span>
+      </button>
+      <button class="week-row" data-title="RETRO WAVE" data-desc="Синтвейв-сеты и 2-за-1 на коктейли с 20:00.">
+        <span class="week-day">Среда</span><span class="week-name">Retro Wave</span><span class="week-arrow">→</span>
+      </button>
+      <button class="week-row" data-title="KARAOKE NIGHT" data-desc="Караоке на выбывание, финалист получает бутылку шампанского.">
+        <span class="week-day">Четверг</span><span class="week-name">Karaoke Night</span><span class="week-arrow">→</span>
+      </button>
+      <button class="week-row week-active" data-title="DJ BATTLE" data-desc="Главное событие недели: два диджея, один танцпол, полный зал.">
+        <span class="week-day">Пятница</span><span class="week-name">DJ Battle</span><span class="week-arrow">→</span>
+      </button>
+      <button class="week-row" data-title="GUEST HEADLINER" data-desc="Гостевой хедлайнер и расширенная шоу-программа до утра.">
+        <span class="week-day">Суббота</span><span class="week-name">Guest Headliner</span><span class="week-arrow">→</span>
+      </button>
+      <button class="week-row" data-title="SLOW SUNDAY" data-desc="Спокойный день: кино, виниловые пластинки и какао-коктейли.">
+        <span class="week-day">Воскресенье</span><span class="week-name">Slow Sunday</span><span class="week-arrow">→</span>
+      </button>
+    </div>
+    <div class="week-detail">
+      <h4 id="week-detail-title">DJ BATTLE</h4>
+      <p id="week-detail-desc">Главное событие недели: два диджея, один танцпол, полный зал.</p>
+    </div>
+  </section>
+
+  <section class="section gallery" id="gallery">
+    <div class="section-head">
+      <span class="section-num">04</span>
+      <h2 class="section-title">Интерьер</h2>
+    </div>
+    <div class="gallery-grid">
+
+      <div class="gallery-item reveal">
+        <canvas data-sprite="barCounter" data-scale="fill"></canvas>
+        <span>Барная стойка</span>
+      </div>
+
+      <div class="gallery-item reveal">
+        <canvas data-sprite="danceFloor" data-scale="fill"></canvas>
+        <span>Танцпол</span>
+      </div>
+
+      <div class="gallery-item reveal">
+        <canvas data-sprite="djSetup" data-scale="fill"></canvas>
+        <span>DJ Setup</span>
+      </div>
+
+      <div class="gallery-item reveal">
+        <canvas data-sprite="vipZone" data-scale="fill"></canvas>
+        <span>VIP-зона</span>
+      </div>
+
+      <div class="gallery-item reveal">
+        <canvas data-sprite="corridor" data-scale="fill"></canvas>
+        <span>Коридор</span>
+      </div>
+
+      <div class="gallery-item reveal">
+        <canvas data-sprite="rooftop" data-scale="fill"></canvas>
+        <span>Rooftop</span>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="section contact" id="contact">
+    <div class="section-head">
+      <span class="section-num">05</span>
+      <h2 class="section-title">Контакты</h2>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-info">
+        <table class="score-table">
+          <tr><td>ЧТ&nbsp;–&nbsp;ВС</td><td>18:00 — 06:00</td></tr>
+          <tr><td>ПН&nbsp;–&nbsp;СР</td><td>18:00 — 02:00</td></tr>
+          <tr><td>Адрес</td><td>ул. Аркадная, 8</td></tr>
+          <tr><td>Телефон</td><td>+7 (000) 000-00-00</td></tr>
+        </table>
+        <div class="social-row">
+          <a href="#" class="social-pixel">Instagram</a>
+          <a href="#" class="social-pixel">Telegram</a>
+          <a href="#" class="social-pixel">VK</a>
+        </div>
+        <a href="#top" class="btn-line btn-line-accent">Забронировать столик</a>
+      </div>
+      <div class="contact-map" aria-hidden="true">
+        <canvas data-sprite="contactMap" data-scale="fill"></canvas>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">AQUA</div>
+    <p>© 2026 AQUA COCKTAIL BAR. Вход строго 21+.</p>
+  </div>
+</footer>
+
+<script src="js/pixelart.js"></script>
+<script src="js/sprites-data.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
