@@ -110,7 +110,10 @@ a { color: inherit; text-decoration: none; }
 .bulb:nth-child(4n) { animation-delay: 1.7s; }
 @keyframes bulb-twinkle { 0%, 100% { opacity: 1; } 50% { opacity: 0.45; } }
 
-.hero-sign { animation: sign-sway 4.5s ease-in-out infinite; transform-origin: 50% 0%; }
+.hero-sign {
+  position: absolute; left: 50%; top: 7%; transform: translateX(-50%);
+  animation: sign-sway 4.5s ease-in-out infinite; transform-origin: 50% 0%; z-index: 2;
+}
 @keyframes sign-sway { 0%, 100% { transform: rotate(-2deg); } 50% { transform: rotate(2deg); } }
 
 #hero-fireflies { position: absolute; inset: 0; z-index: 3; pointer-events: none; width: 100%; height: 100%; }

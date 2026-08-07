@@ -4,7 +4,8 @@
   /* ---------- Detailed pixel-art sprites ---------- */
   document.querySelectorAll('canvas[data-sprite]').forEach(cv => {
     const sprite = window.SPRITES[cv.dataset.sprite];
-    if (sprite) window.PixelArt.paintSprite(cv, sprite.rows, sprite.key, 3);
+    const scale = Number(cv.dataset.scale) || 3;
+    if (sprite) window.PixelArt.paintSprite(cv, sprite.rows, sprite.key, scale);
   });
 
   /* ---------- Wordmark pixel-ghost ---------- */
