@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>AQUA — Cocktail Bar &amp; Sound System</title>
-<meta name="description" content="AQUA — коктейльный бар с фирменной пиксель-дизерной эстетикой. Авторские коктейли, музыкальная программа, бронирование столиков.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Crect width='8' height='8' fill='%230b0a09'/%3E%3Crect x='2' y='1' width='2' height='2' fill='%23b21e28'/%3E%3Crect x='1' y='3' width='4' height='2' fill='%23b21e28'/%3E%3Crect x='2' y='5' width='2' height='2' fill='%23b21e28'/%3E%3C/svg%3E">
+<meta name="description" content="AQUA — коктейльный бар с фирменной пиксельной графикой. Авторские коктейли, музыкальная программа, бронирование столиков.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Crect width='8' height='8' fill='%230b0a09'/%3E%3Crect x='2' y='1' width='2' height='2' fill='%23e8a33d'/%3E%3Crect x='1' y='3' width='4' height='2' fill='%23e8a33d'/%3E%3Crect x='2' y='5' width='2' height='2' fill='%23e8a33d'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Mono:wght@400;700&family=Press+Start+2P&display=swap" rel="stylesheet">
@@ -16,7 +16,10 @@
 <div class="scanlines"></div>
 
 <header class="site-header" id="site-header">
-  <a href="#top" class="brand">AQUA</a>
+  <a href="#top" class="brand">
+    <svg viewBox="0 0 8 8" shape-rendering="crispEdges"><rect x="2" y="1" width="2" height="2" fill="#e8a33d"/><rect x="1" y="3" width="4" height="2" fill="#e8a33d"/><rect x="2" y="5" width="2" height="2" fill="#e8a33d"/></svg>
+    AQUA
+  </a>
   <button class="nav-toggle" id="nav-toggle" aria-label="Menu">☰</button>
   <nav class="site-nav" id="site-nav">
     <a href="#about">О нас</a>
@@ -30,7 +33,118 @@
 <main id="top">
 
   <section class="hero" id="hero">
-    <canvas id="hero-dither"></canvas>
+
+    <div class="hero-layer hero-stars" id="hero-stars">
+      <span style="top:8%;left:6%;animation-delay:0.2s;"></span>
+      <span style="top:14%;left:18%;animation-delay:1.4s;"></span>
+      <span style="top:5%;left:30%;animation-delay:0.7s;"></span>
+      <span style="top:22%;left:42%;animation-delay:2.1s;"></span>
+      <span style="top:10%;left:55%;animation-delay:0.4s;"></span>
+      <span style="top:28%;left:68%;animation-delay:1.8s;"></span>
+      <span style="top:16%;left:80%;animation-delay:1.1s;"></span>
+      <span style="top:6%;left:92%;animation-delay:0.9s;"></span>
+      <span style="top:34%;left:12%;animation-delay:2.4s;"></span>
+      <span style="top:38%;left:60%;animation-delay:1.6s;"></span>
+      <span style="top:2%;left:70%;animation-delay:0.3s;"></span>
+      <span style="top:20%;left:88%;animation-delay:2.8s;"></span>
+    </div>
+
+    <svg class="hero-layer hero-moon" viewBox="0 0 18 18" shape-rendering="crispEdges">
+      <rect x="5" y="1" width="8" height="1" fill="#eee7da"/>
+      <rect x="3" y="2" width="2" height="1" fill="#eee7da"/>
+      <rect x="13" y="2" width="2" height="1" fill="#eee7da"/>
+      <rect x="2" y="3" width="14" height="12" fill="#eee7da"/>
+      <rect x="3" y="15" width="12" height="1" fill="#eee7da"/>
+      <rect x="5" y="16" width="8" height="1" fill="#eee7da"/>
+      <rect x="9" y="4" width="3" height="3" fill="#b8b0a0"/>
+      <rect x="5" y="8" width="2" height="2" fill="#b8b0a0"/>
+      <rect x="11" y="10" width="3" height="2" fill="#b8b0a0"/>
+      <rect x="6" y="12" width="2" height="2" fill="#b8b0a0"/>
+    </svg>
+
+    <div class="hero-layer hero-skyline">
+      <svg viewBox="0 0 320 40" preserveAspectRatio="none" shape-rendering="crispEdges">
+        <rect x="0" y="18" width="18" height="22" fill="#171025"/>
+        <rect x="20" y="8" width="14" height="32" fill="#171025"/>
+        <rect x="36" y="22" width="16" height="18" fill="#171025"/>
+        <rect x="54" y="4" width="12" height="36" fill="#171025"/>
+        <rect x="68" y="16" width="20" height="24" fill="#171025"/>
+        <rect x="90" y="26" width="14" height="14" fill="#171025"/>
+        <rect x="106" y="10" width="16" height="30" fill="#171025"/>
+        <rect x="124" y="20" width="18" height="20" fill="#171025"/>
+        <rect x="144" y="2" width="12" height="38" fill="#171025"/>
+        <rect x="158" y="24" width="20" height="16" fill="#171025"/>
+        <rect x="180" y="12" width="14" height="28" fill="#171025"/>
+        <rect x="196" y="20" width="16" height="20" fill="#171025"/>
+        <rect x="214" y="6" width="12" height="34" fill="#171025"/>
+        <rect x="228" y="24" width="18" height="16" fill="#171025"/>
+        <rect x="248" y="14" width="14" height="26" fill="#171025"/>
+        <rect x="264" y="22" width="20" height="18" fill="#171025"/>
+        <rect x="286" y="8" width="12" height="32" fill="#171025"/>
+        <rect x="300" y="20" width="20" height="20" fill="#171025"/>
+      </svg>
+    </div>
+
+    <div class="hero-layer hero-facade">
+      <svg viewBox="0 0 320 90" preserveAspectRatio="none" shape-rendering="crispEdges" class="pixel-outline">
+        <rect x="0" y="20" width="320" height="70" fill="#5a3a22"/>
+        <rect x="0" y="80" width="320" height="10" fill="#3c2716"/>
+
+        <rect x="30" y="32" width="50" height="38" fill="#0a0706"/>
+        <rect x="34" y="36" width="42" height="30" fill="#e8a33d"/>
+        <rect x="53" y="36" width="2" height="30" fill="#0a0706"/>
+        <rect x="34" y="49" width="42" height="2" fill="#0a0706"/>
+
+        <rect x="240" y="32" width="50" height="38" fill="#0a0706"/>
+        <rect x="244" y="36" width="42" height="30" fill="#e8a33d"/>
+        <rect x="263" y="36" width="2" height="30" fill="#0a0706"/>
+        <rect x="244" y="49" width="42" height="2" fill="#0a0706"/>
+
+        <rect x="145" y="28" width="30" height="62" fill="#3c2716"/>
+        <rect x="152" y="36" width="16" height="20" fill="#9c6a1f"/>
+        <rect x="168" y="58" width="2" height="4" fill="#eee7da"/>
+
+        <rect x="10" y="8" width="300" height="1" fill="#0a0706"/>
+        <rect x="15" y="6" width="4" height="4" fill="#e8a33d" class="bulb"/>
+        <rect x="45" y="6" width="4" height="4" fill="#e8a33d" class="bulb"/>
+        <rect x="75" y="6" width="4" height="4" fill="#e8a33d" class="bulb"/>
+        <rect x="105" y="6" width="4" height="4" fill="#e8a33d" class="bulb"/>
+        <rect x="135" y="6" width="4" height="4" fill="#e8a33d" class="bulb"/>
+        <rect x="165" y="6" width="4" height="4" fill="#e8a33d" class="bulb"/>
+        <rect x="195" y="6" width="4" height="4" fill="#e8a33d" class="bulb"/>
+        <rect x="225" y="6" width="4" height="4" fill="#e8a33d" class="bulb"/>
+        <rect x="255" y="6" width="4" height="4" fill="#e8a33d" class="bulb"/>
+        <rect x="285" y="6" width="4" height="4" fill="#e8a33d" class="bulb"/>
+
+        <g class="hero-sign">
+          <rect x="159" y="9" width="2" height="8" fill="#0a0706"/>
+          <rect x="152" y="17" width="16" height="2" fill="#0a0706"/>
+          <rect x="153" y="19" width="14" height="9" fill="#b21e28"/>
+          <rect x="152" y="19" width="1" height="9" fill="#0a0706"/>
+          <rect x="167" y="19" width="1" height="9" fill="#0a0706"/>
+          <rect x="153" y="28" width="14" height="1" fill="#0a0706"/>
+          <rect x="157" y="22" width="6" height="3" fill="#eee7da" opacity="0.8"/>
+        </g>
+
+        <rect x="20" y="62" width="14" height="10" fill="#3c2716"/>
+        <rect x="18" y="50" width="4" height="6" fill="#4c7a4f"/>
+        <rect x="24" y="46" width="4" height="8" fill="#4c7a4f"/>
+        <rect x="28" y="52" width="4" height="6" fill="#2f4f31"/>
+
+        <rect x="286" y="62" width="14" height="10" fill="#3c2716"/>
+        <rect x="284" y="50" width="4" height="6" fill="#4c7a4f"/>
+        <rect x="290" y="46" width="4" height="8" fill="#4c7a4f"/>
+        <rect x="294" y="52" width="4" height="6" fill="#2f4f31"/>
+
+        <rect x="100" y="58" width="8" height="20" fill="#0a0706"/>
+        <rect x="100" y="46" width="8" height="10" fill="#c99a6e"/>
+        <rect x="212" y="60" width="8" height="18" fill="#0a0706"/>
+        <rect x="212" y="48" width="8" height="10" fill="#c99a6e"/>
+      </svg>
+    </div>
+
+    <canvas id="hero-fireflies"></canvas>
+
     <div class="hero-content">
       <p class="kicker">COCKTAIL BAR &amp; SOUND SYSTEM</p>
       <h1 class="wordmark" id="wordmark">
@@ -43,12 +157,13 @@
         <a href="#contact" class="btn-line btn-line-accent">Забронировать столик</a>
       </div>
     </div>
-    <div class="hero-ticker">
-      <div class="ticker-track">
-        <span>ПЯТНИЦА — <b>DJ BATTLE</b> &nbsp;·&nbsp; СУББОТА — <b>ГОСТЕВОЙ ХЕДЛАЙНЕР</b> &nbsp;·&nbsp; БРОНИРОВАНИЕ СТОЛИКОВ ОТКРЫТО &nbsp;·&nbsp; 21+ ONLY &nbsp;·&nbsp; ПЯТНИЦА — <b>DJ BATTLE</b> &nbsp;·&nbsp; СУББОТА — <b>ГОСТЕВОЙ ХЕДЛАЙНЕР</b> &nbsp;·&nbsp; БРОНИРОВАНИЕ СТОЛИКОВ ОТКРЫТО &nbsp;·&nbsp; 21+ ONLY &nbsp;·&nbsp;</span>
-      </div>
-    </div>
   </section>
+
+  <div class="hero-ticker">
+    <div class="ticker-track">
+      <span>ПЯТНИЦА — <b>DJ BATTLE</b> &nbsp;·&nbsp; СУББОТА — <b>ГОСТЕВОЙ ХЕДЛАЙНЕР</b> &nbsp;·&nbsp; БРОНИРОВАНИЕ СТОЛИКОВ ОТКРЫТО &nbsp;·&nbsp; 21+ ONLY &nbsp;·&nbsp; ПЯТНИЦА — <b>DJ BATTLE</b> &nbsp;·&nbsp; СУББОТА — <b>ГОСТЕВОЙ ХЕДЛАЙНЕР</b> &nbsp;·&nbsp; БРОНИРОВАНИЕ СТОЛИКОВ ОТКРЫТО &nbsp;·&nbsp; 21+ ONLY &nbsp;·&nbsp;</span>
+    </div>
+  </div>
 
   <section class="section about" id="about">
     <div class="section-head">
@@ -57,7 +172,34 @@
     </div>
     <div class="about-grid">
       <div class="about-frame reveal">
-        <canvas data-dither="about"></canvas>
+        <svg viewBox="0 0 60 60" shape-rendering="crispEdges">
+          <rect x="0" y="0" width="60" height="52" fill="#171320"/>
+          <rect x="0" y="50" width="60" height="10" fill="#3c2716"/>
+
+          <rect x="6" y="16" width="16" height="34" fill="#0a0706"/>
+          <rect x="8" y="18" width="12" height="12" fill="#17131a"/>
+          <rect x="10" y="20" width="8" height="8" fill="#9c6a1f"/>
+          <rect x="12" y="22" width="4" height="4" fill="#e8a33d"/>
+          <rect x="6" y="13" width="16" height="3" fill="#b21e28"/>
+          <rect x="6" y="50" width="16" height="4" fill="#3c2716"/>
+          <rect x="9" y="32" width="2" height="2" fill="#eee7da"/>
+          <rect x="17" y="36" width="2" height="2" fill="#eee7da"/>
+          <rect x="13" y="40" width="2" height="2" fill="#eee7da"/>
+
+          <rect x="34" y="6" width="14" height="14" fill="#0a0706"/>
+          <rect x="36" y="8" width="10" height="10" fill="#eee7da"/>
+          <rect x="38" y="10" width="6" height="6" fill="#e8a33d"/>
+
+          <rect x="44" y="40" width="12" height="10" fill="#3c2716"/>
+          <rect x="44" y="40" width="12" height="2" fill="#5a3a22"/>
+          <rect x="42" y="28" width="5" height="7" fill="#4c7a4f"/>
+          <rect x="47" y="24" width="5" height="9" fill="#4c7a4f"/>
+          <rect x="52" y="30" width="5" height="7" fill="#2f4f31"/>
+
+          <rect x="26" y="38" width="12" height="4" fill="#5a3a22"/>
+          <rect x="28" y="42" width="2" height="8" fill="#3c2716"/>
+          <rect x="34" y="42" width="2" height="8" fill="#3c2716"/>
+        </svg>
       </div>
       <div class="about-text">
         <p class="lede reveal" id="about-lede"></p>
@@ -78,25 +220,81 @@
     <div class="menu-list">
 
       <article class="menu-row reveal">
-        <canvas class="menu-swatch" data-dither="swatch" data-mood="teal"></canvas>
+        <div class="menu-icon pixel-outline">
+          <svg viewBox="0 0 22 22" shape-rendering="crispEdges">
+            <ellipse cx="11" cy="20" rx="6" ry="1" fill="#0a0706" opacity="0.35"/>
+            <rect x="6" y="2" width="10" height="1" fill="#0a0706"/>
+            <rect x="6" y="3" width="1" height="14" fill="#0a0706"/>
+            <rect x="15" y="3" width="1" height="14" fill="#0a0706"/>
+            <rect x="6" y="17" width="10" height="1" fill="#0a0706"/>
+            <rect x="7" y="4" width="8" height="12" fill="#3f7a78"/>
+            <rect x="12" y="4" width="3" height="12" fill="#274e4c"/>
+            <rect x="8" y="6" width="2" height="2" fill="#eee7da"/>
+            <rect x="8" y="5" width="1" height="1" fill="#eee7da"/>
+            <rect x="13" y="10" width="1" height="1" fill="#eee7da"/>
+            <rect x="4" y="1" width="3" height="3" fill="#4c7a4f"/>
+          </svg>
+        </div>
         <div class="menu-row-main"><h3>Aqua Strike</h3><p>Джин, лайм, тоник, ледяной кюрасао</p></div>
         <div class="menu-row-price">420 ₽</div>
       </article>
 
       <article class="menu-row reveal">
-        <canvas class="menu-swatch" data-dither="swatch" data-mood="red"></canvas>
+        <div class="menu-icon pixel-outline">
+          <svg viewBox="0 0 22 22" shape-rendering="crispEdges">
+            <ellipse cx="11" cy="20" rx="6" ry="1" fill="#0a0706" opacity="0.35"/>
+            <rect x="4" y="9" width="14" height="1" fill="#0a0706"/>
+            <rect x="4" y="10" width="1" height="7" fill="#0a0706"/>
+            <rect x="17" y="10" width="1" height="7" fill="#0a0706"/>
+            <rect x="4" y="17" width="14" height="1" fill="#0a0706"/>
+            <rect x="5" y="11" width="12" height="5" fill="#b21e28"/>
+            <rect x="12" y="11" width="5" height="5" fill="#7a1319"/>
+            <rect x="7" y="12" width="2" height="2" fill="#eee7da"/>
+            <rect x="9" y="4" width="3" height="4" fill="#e8a33d"/>
+            <rect x="8" y="3" width="1" height="1" fill="#e8a33d"/>
+            <rect x="12" y="3" width="1" height="1" fill="#b21e28"/>
+            <rect x="9" y="2" width="1" height="1" fill="#b21e28"/>
+          </svg>
+        </div>
         <div class="menu-row-main"><h3>Fatality Sour</h3><p>Бурбон, лимон, гренадин, дымная пена</p></div>
         <div class="menu-row-price">480 ₽</div>
       </article>
 
       <article class="menu-row reveal">
-        <canvas class="menu-swatch" data-dither="swatch" data-mood="teal"></canvas>
+        <div class="menu-icon pixel-outline">
+          <svg viewBox="0 0 22 22" shape-rendering="crispEdges">
+            <ellipse cx="11" cy="20" rx="6" ry="1" fill="#0a0706" opacity="0.35"/>
+            <rect x="7" y="2" width="8" height="1" fill="#0a0706"/>
+            <rect x="7" y="3" width="1" height="14" fill="#0a0706"/>
+            <rect x="14" y="3" width="1" height="14" fill="#0a0706"/>
+            <rect x="7" y="17" width="8" height="1" fill="#0a0706"/>
+            <rect x="8" y="4" width="6" height="12" fill="#3f7a78"/>
+            <rect x="11" y="4" width="3" height="12" fill="#274e4c"/>
+            <rect x="7" y="0" width="3" height="3" fill="#4c7a4f"/>
+            <rect x="10" y="1" width="3" height="3" fill="#4c7a4f"/>
+            <rect x="15" y="1" width="1" height="6" fill="#e8a33d"/>
+            <rect x="9" y="6" width="1" height="1" fill="#eee7da"/>
+          </svg>
+        </div>
         <div class="menu-row-main"><h3>Pixel Mojito</h3><p>Ром, мята, лайм, содовая</p></div>
         <div class="menu-row-price">390 ₽</div>
       </article>
 
       <article class="menu-row reveal">
-        <canvas class="menu-swatch" data-dither="swatch" data-mood="paper"></canvas>
+        <div class="menu-icon pixel-outline">
+          <svg viewBox="0 0 22 22" shape-rendering="crispEdges">
+            <ellipse cx="11" cy="20" rx="6" ry="1" fill="#0a0706" opacity="0.35"/>
+            <rect x="5" y="4" width="12" height="1" fill="#0a0706"/>
+            <rect x="6" y="5" width="10" height="1" fill="#0a0706"/>
+            <rect x="7" y="6" width="8" height="1" fill="#0a0706"/>
+            <rect x="10" y="12" width="2" height="4" fill="#0a0706"/>
+            <rect x="7" y="16" width="8" height="1" fill="#0a0706"/>
+            <rect x="6" y="5" width="10" height="1" fill="#e8a33d"/>
+            <rect x="7" y="6" width="8" height="1" fill="#e8a33d"/>
+            <rect x="7" y="6" width="4" height="1" fill="#9c6a1f"/>
+            <rect x="3" y="2" width="3" height="3" fill="#b21e28"/>
+          </svg>
+        </div>
         <div class="menu-row-main"><h3>Golden Combo</h3><p>Виски, мёд, апельсин, дымный биттер</p></div>
         <div class="menu-row-price">510 ₽</div>
       </article>
@@ -145,12 +343,142 @@
       <h2 class="section-title">Интерьер</h2>
     </div>
     <div class="gallery-grid">
-      <div class="gallery-item reveal"><canvas data-dither="bar"></canvas><span>Барная стойка</span></div>
-      <div class="gallery-item reveal"><canvas data-dither="floor"></canvas><span>Танцпол</span></div>
-      <div class="gallery-item reveal"><canvas data-dither="dj"></canvas><span>DJ Setup</span></div>
-      <div class="gallery-item reveal"><canvas data-dither="vip"></canvas><span>VIP-зона</span></div>
-      <div class="gallery-item reveal"><canvas data-dither="corridor"></canvas><span>Коридор</span></div>
-      <div class="gallery-item reveal"><canvas data-dither="rooftop"></canvas><span>Rooftop</span></div>
+
+      <div class="gallery-item reveal">
+        <svg viewBox="0 0 64 48" shape-rendering="crispEdges">
+          <rect width="64" height="48" fill="#100d12"/>
+          <rect x="0" y="30" width="64" height="18" fill="#5a3a22"/>
+          <rect x="0" y="30" width="64" height="2" fill="#e8a33d"/>
+          <rect x="8" y="6" width="48" height="3" fill="#3c2716"/>
+          <rect x="12" y="9" width="3" height="13" fill="#b21e28"/>
+          <rect x="18" y="9" width="3" height="13" fill="#e8a33d"/>
+          <rect x="24" y="9" width="3" height="13" fill="#3f7a78"/>
+          <rect x="30" y="9" width="3" height="13" fill="#4c7a4f"/>
+          <rect x="36" y="9" width="3" height="13" fill="#eee7da"/>
+          <rect x="30" y="0" width="2" height="6" fill="#0a0706"/>
+          <rect x="24" y="6" width="14" height="6" fill="#0a0706"/>
+          <rect x="26" y="12" width="10" height="4" fill="#e8a33d" opacity="0.6"/>
+          <rect x="46" y="34" width="8" height="4" fill="#0a0706"/>
+          <rect x="48" y="24" width="2" height="10" fill="#0a0706"/>
+        </svg>
+        <span>Барная стойка</span>
+      </div>
+
+      <div class="gallery-item reveal">
+        <svg viewBox="0 0 64 48" shape-rendering="crispEdges">
+          <rect width="64" height="48" fill="#100d12"/>
+          <rect x="0" y="28" width="8" height="20" fill="#211b28"/>
+          <rect x="8" y="28" width="8" height="20" fill="#17131a"/>
+          <rect x="16" y="28" width="8" height="20" fill="#211b28"/>
+          <rect x="24" y="28" width="8" height="20" fill="#17131a"/>
+          <rect x="32" y="28" width="8" height="20" fill="#211b28"/>
+          <rect x="40" y="28" width="8" height="20" fill="#17131a"/>
+          <rect x="48" y="28" width="8" height="20" fill="#211b28"/>
+          <rect x="56" y="28" width="8" height="20" fill="#17131a"/>
+          <rect x="10" y="30" width="4" height="4" fill="#b21e28" opacity="0.55"/>
+          <rect x="34" y="34" width="4" height="4" fill="#3f7a78" opacity="0.55"/>
+          <rect x="50" y="32" width="4" height="4" fill="#e8a33d" opacity="0.45"/>
+          <rect x="26" y="2" width="12" height="10" fill="#0a0706"/>
+          <rect x="27" y="3" width="10" height="8" fill="#c9c2b4"/>
+          <rect x="28" y="4" width="2" height="2" fill="#eee7da"/>
+          <rect x="33" y="7" width="2" height="2" fill="#eee7da"/>
+          <rect x="29" y="9" width="2" height="2" fill="#eee7da"/>
+          <rect x="24" y="16" width="3" height="3" fill="#e8a33d" opacity="0.7"/>
+          <rect x="38" y="20" width="3" height="3" fill="#b21e28" opacity="0.7"/>
+          <rect x="16" y="20" width="4" height="9" fill="#0a0706"/>
+          <rect x="17" y="20" width="2" height="3" fill="#e8a33d"/>
+          <rect x="46" y="17" width="4" height="12" fill="#0a0706"/>
+          <rect x="47" y="17" width="2" height="3" fill="#b21e28"/>
+        </svg>
+        <span>Танцпол</span>
+      </div>
+
+      <div class="gallery-item reveal">
+        <svg viewBox="0 0 64 48" shape-rendering="crispEdges">
+          <rect width="64" height="48" fill="#100d12"/>
+          <rect x="16" y="24" width="32" height="18" fill="#5a3a22"/>
+          <rect x="16" y="24" width="32" height="2" fill="#e8a33d"/>
+          <rect x="19" y="14" width="12" height="12" fill="#2b2620"/>
+          <rect x="21" y="16" width="8" height="8" fill="#c9c2b4"/>
+          <rect x="24" y="19" width="2" height="2" fill="#0a0706"/>
+          <rect x="33" y="14" width="12" height="12" fill="#2b2620"/>
+          <rect x="35" y="16" width="8" height="8" fill="#c9c2b4"/>
+          <rect x="38" y="19" width="2" height="2" fill="#0a0706"/>
+          <rect x="29" y="17" width="6" height="7" fill="#17131a"/>
+          <rect x="30" y="19" width="1" height="1" fill="#b21e28"/>
+          <rect x="32" y="20" width="1" height="1" fill="#e8a33d"/>
+          <rect x="33" y="18" width="1" height="1" fill="#3f7a78"/>
+          <rect x="4" y="8" width="9" height="28" fill="#2b2620"/>
+          <rect x="6" y="12" width="5" height="5" fill="#0a0706"/>
+          <rect x="6" y="21" width="5" height="5" fill="#0a0706"/>
+          <rect x="51" y="8" width="9" height="28" fill="#2b2620"/>
+          <rect x="53" y="12" width="5" height="5" fill="#0a0706"/>
+          <rect x="53" y="21" width="5" height="5" fill="#0a0706"/>
+        </svg>
+        <span>DJ Setup</span>
+      </div>
+
+      <div class="gallery-item reveal">
+        <svg viewBox="0 0 64 48" shape-rendering="crispEdges">
+          <rect width="64" height="48" fill="#100d12"/>
+          <rect x="6" y="14" width="52" height="14" fill="#b21e28"/>
+          <rect x="6" y="28" width="52" height="10" fill="#7a1319"/>
+          <rect x="12" y="17" width="4" height="4" fill="#7a1319"/>
+          <rect x="22" y="17" width="4" height="4" fill="#7a1319"/>
+          <rect x="32" y="17" width="4" height="4" fill="#7a1319"/>
+          <rect x="42" y="17" width="4" height="4" fill="#7a1319"/>
+          <rect x="52" y="17" width="4" height="4" fill="#7a1319"/>
+          <rect x="26" y="38" width="16" height="6" fill="#3c2716"/>
+          <rect x="40" y="30" width="8" height="8" fill="#0a0706"/>
+          <rect x="41" y="31" width="6" height="6" fill="#eee7da"/>
+          <rect x="42" y="22" width="4" height="10" fill="#2f4f31"/>
+          <rect x="42" y="20" width="4" height="3" fill="#e8a33d"/>
+        </svg>
+        <span>VIP-зона</span>
+      </div>
+
+      <div class="gallery-item reveal">
+        <svg viewBox="0 0 64 48" shape-rendering="crispEdges">
+          <rect width="64" height="48" fill="#100d12"/>
+          <polygon points="0,4 22,10 22,38 0,44" fill="#221c28"/>
+          <polygon points="64,4 42,10 42,38 64,44" fill="#221c28"/>
+          <polygon points="22,10 42,10 42,38 22,38" fill="#17131a"/>
+          <polygon points="0,44 64,44 52,48 12,48" fill="#0a0706"/>
+          <rect x="28" y="16" width="8" height="6" fill="#0a0706"/>
+          <rect x="29" y="17" width="6" height="4" fill="#b21e28"/>
+          <rect x="4" y="18" width="4" height="7" fill="#e8a33d" class="bulb"/>
+          <rect x="56" y="18" width="4" height="7" fill="#e8a33d" class="bulb"/>
+          <rect x="14" y="16" width="4" height="9" fill="#0a0706"/>
+          <rect x="15" y="16" width="2" height="3" fill="#9c6a1f"/>
+          <rect x="46" y="16" width="4" height="9" fill="#0a0706"/>
+          <rect x="47" y="16" width="2" height="3" fill="#9c6a1f"/>
+        </svg>
+        <span>Коридор</span>
+      </div>
+
+      <div class="gallery-item reveal">
+        <svg viewBox="0 0 64 48" shape-rendering="crispEdges">
+          <rect width="64" height="48" fill="#100d12"/>
+          <rect x="0" y="26" width="10" height="4" fill="#17131a"/>
+          <rect x="12" y="18" width="8" height="12" fill="#17131a"/>
+          <rect x="22" y="24" width="10" height="6" fill="#17131a"/>
+          <rect x="34" y="14" width="8" height="16" fill="#17131a"/>
+          <rect x="44" y="22" width="10" height="8" fill="#17131a"/>
+          <rect x="56" y="20" width="8" height="10" fill="#17131a"/>
+          <rect x="48" y="4" width="8" height="8" fill="#eee7da"/>
+          <rect x="50" y="7" width="3" height="3" fill="#b8b0a0"/>
+          <rect x="4" y="4" width="56" height="1" fill="#0a0706"/>
+          <rect x="8" y="3" width="3" height="3" fill="#e8a33d" class="bulb"/>
+          <rect x="20" y="3" width="3" height="3" fill="#e8a33d" class="bulb"/>
+          <rect x="32" y="3" width="3" height="3" fill="#e8a33d" class="bulb"/>
+          <rect x="44" y="3" width="3" height="3" fill="#e8a33d" class="bulb"/>
+          <rect x="6" y="34" width="8" height="6" fill="#3c2716"/>
+          <rect x="6" y="28" width="3" height="6" fill="#4c7a4f"/>
+          <rect x="10" y="26" width="3" height="8" fill="#4c7a4f"/>
+        </svg>
+        <span>Rooftop</span>
+      </div>
+
     </div>
   </section>
 
@@ -175,7 +503,22 @@
         <a href="#top" class="btn-line btn-line-accent">Забронировать столик</a>
       </div>
       <div class="contact-map" aria-hidden="true">
-        <canvas data-dither="map"></canvas>
+        <svg viewBox="0 0 60 60" shape-rendering="crispEdges">
+          <rect x="4" y="4" width="20" height="16" fill="#17131a"/>
+          <rect x="36" y="4" width="20" height="20" fill="#17131a"/>
+          <rect x="4" y="36" width="16" height="20" fill="#17131a"/>
+          <rect x="34" y="38" width="22" height="18" fill="#17131a"/>
+          <rect x="0" y="26" width="60" height="4" fill="#3c2716"/>
+          <rect x="26" y="0" width="4" height="60" fill="#3c2716"/>
+          <rect x="8" y="10" width="2" height="2" fill="#4c7a4f"/>
+          <rect x="46" y="12" width="2" height="2" fill="#4c7a4f"/>
+          <rect x="10" y="44" width="2" height="2" fill="#4c7a4f"/>
+          <rect x="24" y="16" width="6" height="2" fill="#b21e28"/>
+          <rect x="20" y="20" width="2" height="14" fill="#b21e28"/>
+          <rect x="16" y="34" width="16" height="4" fill="#b21e28"/>
+          <rect x="26" y="21" width="8" height="8" fill="#0a0706"/>
+          <rect x="28" y="23" width="4" height="4" fill="#eee7da"/>
+        </svg>
       </div>
     </div>
   </section>
