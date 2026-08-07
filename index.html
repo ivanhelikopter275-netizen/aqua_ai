@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AQUA — Pixel Night Club</title>
+<meta name="description" content="AQUA — пиксельный ночной клуб и бар. Коктейли, музыка, аркадная ночь каждую пятницу.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Crect width='8' height='8' fill='%23050208'/%3E%3Crect x='2' y='1' width='2' height='2' fill='%2300fff2'/%3E%3Crect x='1' y='3' width='4' height='2' fill='%2300fff2'/%3E%3Crect x='2' y='5' width='2' height='2' fill='%2300fff2'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div id="boot-screen">
+  <div class="boot-inner">
+    <div class="boot-logo">AQUA</div>
+    <div class="boot-sub">ARCADE SOUND SYSTEM</div>
+    <div class="boot-bar"><div class="boot-bar-fill"></div></div>
+    <div class="boot-loading-text">LOADING<span class="dots"></span></div>
+    <div class="boot-press-start">PRESS START / TAP TO ENTER</div>
+    <div class="boot-copyright">© AQUA CLUB — ALL RIGHTS RESERVED — 21+</div>
+  </div>
+</div>
+
+<canvas id="bg-canvas"></canvas>
+<div class="scanlines"></div>
+<div class="crt-flicker"></div>
+<div id="flash-overlay"></div>
+
+<header class="site-header" id="site-header">
+  <a href="#top" class="brand">
+    <svg class="brand-icon" viewBox="0 0 8 8" width="24" height="24" shape-rendering="crispEdges">
+      <rect width="8" height="8" fill="none"/>
+      <rect x="2" y="1" width="2" height="2" fill="#00fff2"/>
+      <rect x="1" y="3" width="4" height="2" fill="#00fff2"/>
+      <rect x="2" y="5" width="2" height="2" fill="#00fff2"/>
+    </svg>
+    AQUA
+  </a>
+  <button class="nav-toggle" id="nav-toggle" aria-label="Menu">☰</button>
+  <nav class="site-nav" id="site-nav">
+    <a href="#about" data-text="О НАС">О НАС</a>
+    <a href="#menu" data-text="БАР">БАР</a>
+    <a href="#events" data-text="НОЧИ">НОЧИ</a>
+    <a href="#gallery" data-text="ФОТО">ФОТО</a>
+    <a href="#contact" data-text="ВХОД">ВХОД</a>
+  </nav>
+</header>
+
+<main id="top">
+
+  <section class="hero" id="hero">
+    <div class="hero-bolt bolt-1"></div>
+    <div class="hero-bolt bolt-2"></div>
+    <div class="hero-skyline"></div>
+    <div class="hero-content">
+      <div class="hero-tag">NIGHT CLUB &amp; COCKTAIL ARENA</div>
+      <h1 class="hero-title glitch" data-text="AQUA">AQUA</h1>
+      <p class="hero-sub" id="typewriter"></p>
+      <div class="hero-cta">
+        <a href="#menu" class="pixel-btn pixel-btn-cyan">МЕНЮ БАРА</a>
+        <a href="#contact" class="pixel-btn pixel-btn-magenta">СТОЛИК</a>
+      </div>
+    </div>
+    <div class="hero-fighter" aria-hidden="true">
+      <svg viewBox="0 0 16 20" class="fighter-svg" shape-rendering="crispEdges">
+        <g class="fighter-frame frame-a">
+          <rect x="6" y="0" width="4" height="4" fill="#ffd400"/>
+          <rect x="5" y="4" width="6" height="6" fill="#ff2079"/>
+          <rect x="2" y="5" width="3" height="2" fill="#ff2079"/>
+          <rect x="11" y="5" width="3" height="2" fill="#ff2079"/>
+          <rect x="5" y="10" width="2" height="6" fill="#00fff2"/>
+          <rect x="9" y="10" width="2" height="6" fill="#00fff2"/>
+          <rect x="4" y="16" width="3" height="2" fill="#b026ff"/>
+          <rect x="9" y="16" width="3" height="2" fill="#b026ff"/>
+        </g>
+      </svg>
+    </div>
+  </section>
+
+  <div class="marquee">
+    <div class="marquee-track">
+      <span>★ ПЯТНИЦА — DJ BATTLE ★ 21+ ONLY ★ ROUND 1&hellip; FIGHT! ★ КОКТЕЙЛИ ДО РАССВЕТА ★ AQUA ARCADE NIGHT CLUB ★ ПЯТНИЦА — DJ BATTLE ★ 21+ ONLY ★ ROUND 1&hellip; FIGHT! ★ КОКТЕЙЛИ ДО РАССВЕТА ★ AQUA ARCADE NIGHT CLUB ★</span>
+    </div>
+  </div>
+
+  <section class="section about" id="about">
+    <div class="section-head">
+      <span class="section-num">01</span>
+      <h2 class="section-title">О НАС</h2>
+    </div>
+    <div class="about-grid">
+      <div class="about-frame">
+        <div class="pixel-frame">
+          <div class="pixel-frame-inner">
+            <svg viewBox="0 0 32 32" shape-rendering="crispEdges" class="about-art">
+              <rect width="32" height="32" fill="#0d0614"/>
+              <rect x="2" y="20" width="28" height="10" fill="#1a0f2e"/>
+              <rect x="4" y="22" width="4" height="6" fill="#ffd400"/>
+              <rect x="10" y="18" width="4" height="10" fill="#ffd400"/>
+              <rect x="16" y="14" width="4" height="14" fill="#ffd400"/>
+              <rect x="22" y="19" width="4" height="9" fill="#ffd400"/>
+              <rect x="4" y="22" width="4" height="6" fill="#00fff2" opacity="0.15"/>
+              <rect x="0" y="0" width="32" height="4" fill="#ff2079" opacity="0.5"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+      <div class="about-text">
+        <p class="typewriter-p" data-full="AQUA — это бар, рождённый в подвале старого аркадного зала. Мы смешали неон 90-х, пиксельную графику файтингов и вкус классических коктейлей в одном месте.">Загрузка текста...</p>
+        <ul class="about-stats">
+          <li><span class="stat-num">08</span><span class="stat-label">лет на районе</span></li>
+          <li><span class="stat-num">42</span><span class="stat-label">коктейля в меню</span></li>
+          <li><span class="stat-num">99</span><span class="stat-label">HP хорошего настроения</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section menu" id="menu">
+    <div class="section-head">
+      <span class="section-num">02</span>
+      <h2 class="section-title">БАРНАЯ КАРТА</h2>
+    </div>
+    <div class="menu-grid">
+
+      <article class="menu-card reveal">
+        <div class="menu-icon">
+          <svg viewBox="0 0 12 12" shape-rendering="crispEdges">
+            <rect x="3" y="1" width="6" height="1" fill="#00fff2"/>
+            <rect x="2" y="2" width="1" height="1" fill="#00fff2"/>
+            <rect x="9" y="2" width="1" height="1" fill="#00fff2"/>
+            <rect x="3" y="3" width="6" height="1" fill="#00fff2"/>
+            <rect x="4" y="4" width="4" height="1" fill="#00fff2"/>
+            <rect x="5" y="5" width="2" height="4" fill="#00fff2"/>
+            <rect x="4" y="9" width="4" height="1" fill="#ffd400"/>
+          </svg>
+        </div>
+        <h3>NEON SPLASH</h3>
+        <p>Джин, лайм, тоник, электро-синий сироп</p>
+        <div class="menu-price"><span>ЦЕНА</span><b>420₽</b></div>
+      </article>
+
+      <article class="menu-card reveal">
+        <div class="menu-icon">
+          <svg viewBox="0 0 12 12" shape-rendering="crispEdges">
+            <rect x="3" y="1" width="6" height="1" fill="#ff2079"/>
+            <rect x="2" y="2" width="1" height="1" fill="#ff2079"/>
+            <rect x="9" y="2" width="1" height="1" fill="#ff2079"/>
+            <rect x="3" y="3" width="6" height="1" fill="#ff2079"/>
+            <rect x="4" y="4" width="4" height="1" fill="#ff2079"/>
+            <rect x="5" y="5" width="2" height="4" fill="#ff2079"/>
+            <rect x="4" y="9" width="4" height="1" fill="#ffd400"/>
+          </svg>
+        </div>
+        <h3>FATALITY SOUR</h3>
+        <p>Бурбон, лимон, гренадин, огненная пена</p>
+        <div class="menu-price"><span>ЦЕНА</span><b>480₽</b></div>
+      </article>
+
+      <article class="menu-card reveal">
+        <div class="menu-icon">
+          <svg viewBox="0 0 12 12" shape-rendering="crispEdges">
+            <rect x="3" y="1" width="6" height="1" fill="#b026ff"/>
+            <rect x="2" y="2" width="1" height="1" fill="#b026ff"/>
+            <rect x="9" y="2" width="1" height="1" fill="#b026ff"/>
+            <rect x="3" y="3" width="6" height="1" fill="#b026ff"/>
+            <rect x="4" y="4" width="4" height="1" fill="#b026ff"/>
+            <rect x="5" y="5" width="2" height="4" fill="#b026ff"/>
+            <rect x="4" y="9" width="4" height="1" fill="#ffd400"/>
+          </svg>
+        </div>
+        <h3>PIXEL MOJITO</h3>
+        <p>Ром, мята, лайм, содовая, 8-бит лёд</p>
+        <div class="menu-price"><span>ЦЕНА</span><b>390₽</b></div>
+      </article>
+
+      <article class="menu-card reveal">
+        <div class="menu-icon">
+          <svg viewBox="0 0 12 12" shape-rendering="crispEdges">
+            <rect x="3" y="1" width="6" height="1" fill="#ffd400"/>
+            <rect x="2" y="2" width="1" height="1" fill="#ffd400"/>
+            <rect x="9" y="2" width="1" height="1" fill="#ffd400"/>
+            <rect x="3" y="3" width="6" height="1" fill="#ffd400"/>
+            <rect x="4" y="4" width="4" height="1" fill="#ffd400"/>
+            <rect x="5" y="5" width="2" height="4" fill="#ffd400"/>
+            <rect x="4" y="9" width="4" height="1" fill="#00fff2"/>
+          </svg>
+        </div>
+        <h3>GOLDEN COMBO</h3>
+        <p>Виски, мёд, апельсин, дымный биттер</p>
+        <div class="menu-price"><span>ЦЕНА</span><b>510₽</b></div>
+      </article>
+
+    </div>
+  </section>
+
+  <section class="section events" id="events">
+    <div class="section-head">
+      <span class="section-num">03</span>
+      <h2 class="section-title">ВЫБЕРИ СВОЮ НОЧЬ</h2>
+    </div>
+    <p class="events-hint">SELECT YOUR FIGHTER — нажми на день недели</p>
+    <div class="day-select" id="day-select">
+      <button class="day-card" data-day="ПН" data-title="TRAINING MODE" data-desc="Тихий вечер, авторские коктейли и виниловый джаз.">ПН</button>
+      <button class="day-card" data-day="ВТ" data-title="QUIZ ARENA" data-desc="Пиксельный квиз-баттл, команды по 4 бойца.">ВТ</button>
+      <button class="day-card" data-day="СР" data-title="RETRO WAVE" data-desc="Синтвейв-сеты и 2-за-1 на коктейли с 20:00.">СР</button>
+      <button class="day-card" data-day="ЧТ" data-title="KARAOKE FIGHT" data-desc="Караоке на выбывание, финалист получает трофей.">ЧТ</button>
+      <button class="day-card day-active" data-day="ПТ" data-title="DJ BATTLE — ROUND 1" data-desc="Главная битва недели. Два диджея, один танцпол, ROUND 1 — FIGHT!">ПТ</button>
+      <button class="day-card" data-day="СБ" data-title="FINAL BOSS NIGHT" data-desc="Гостевой хедлайнер, шоу-программа до утра.">СБ</button>
+      <button class="day-card" data-day="ВС" data-title="CONTINUE?" data-desc="Спокойный день восстановления HP. Кино и какао-коктейли.">ВС</button>
+    </div>
+    <div class="day-detail" id="day-detail">
+      <h3 id="day-detail-title">DJ BATTLE — ROUND 1</h3>
+      <p id="day-detail-desc">Главная битва недели. Два диджея, один танцпол, ROUND 1 — FIGHT!</p>
+    </div>
+  </section>
+
+  <section class="section gallery" id="gallery">
+    <div class="section-head">
+      <span class="section-num">04</span>
+      <h2 class="section-title">ФОТО АРЕНЫ</h2>
+    </div>
+    <div class="gallery-grid">
+      <div class="gallery-item g1 reveal"><span>БАРНАЯ СТОЙКА</span></div>
+      <div class="gallery-item g2 reveal"><span>ТАНЦПОЛ</span></div>
+      <div class="gallery-item g3 reveal"><span>DJ SETUP</span></div>
+      <div class="gallery-item g4 reveal"><span>VIP АРЕНА</span></div>
+      <div class="gallery-item g5 reveal"><span>НЕОН КОРИДОР</span></div>
+      <div class="gallery-item g6 reveal"><span>ROOFTOP</span></div>
+    </div>
+  </section>
+
+  <section class="section contact" id="contact">
+    <div class="section-head">
+      <span class="section-num">05</span>
+      <h2 class="section-title">КАК НАЙТИ АРЕНУ</h2>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-info">
+        <table class="score-table">
+          <tr><td>ЧТ&nbsp;-&nbsp;ВС</td><td>18:00 — 06:00</td></tr>
+          <tr><td>ПН&nbsp;-&nbsp;СР</td><td>18:00 — 02:00</td></tr>
+          <tr><td>АДРЕС</td><td>ул. Аркадная, 8</td></tr>
+          <tr><td>ТЕЛЕФОН</td><td>+7 (000) 000-00-00</td></tr>
+        </table>
+        <div class="social-row">
+          <a href="#" aria-label="Instagram" class="social-pixel">IG</a>
+          <a href="#" aria-label="Telegram" class="social-pixel">TG</a>
+          <a href="#" aria-label="VK" class="social-pixel">VK</a>
+        </div>
+        <a href="#top" class="pixel-btn pixel-btn-gold booking-btn">ЗАБРОНИРОВАТЬ СТОЛИК</a>
+      </div>
+      <div class="contact-map" aria-hidden="true">
+        <div class="pin-bounce">
+          <svg viewBox="0 0 10 12" shape-rendering="crispEdges" width="40" height="48">
+            <rect x="2" y="0" width="6" height="6" fill="#ff2079"/>
+            <rect x="1" y="1" width="1" height="4" fill="#ff2079"/>
+            <rect x="8" y="1" width="1" height="4" fill="#ff2079"/>
+            <rect x="3" y="2" width="4" height="2" fill="#050208"/>
+            <rect x="4" y="6" width="2" height="4" fill="#ff2079"/>
+            <rect x="3" y="10" width="4" height="2" fill="#ff2079" opacity="0.5"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="footer-wave"></div>
+  <div class="footer-inner">
+    <div class="brand footer-brand">AQUA</div>
+    <p>© 2026 AQUA NIGHT CLUB. ВХОД СТРОГО 21+.</p>
+    <p class="insert-coin">INSERT COIN TO CONTINUE&hellip;</p>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>
