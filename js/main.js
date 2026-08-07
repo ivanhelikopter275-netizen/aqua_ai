@@ -4,7 +4,7 @@
   /* ---------- Detailed pixel-art sprites ---------- */
   document.querySelectorAll('canvas[data-sprite]').forEach(cv => {
     const sprite = window.SPRITES[cv.dataset.sprite];
-    const scale = Number(cv.dataset.scale) || 3;
+    const scale = cv.dataset.scale === 'fill' ? 0 : (Number(cv.dataset.scale) || 3);
     if (sprite) window.PixelArt.paintSprite(cv, sprite.rows, sprite.key, scale);
   });
 

@@ -51,10 +51,22 @@
         let runEnd = runStart;
         while (runEnd < w && row[runEnd] === ch) runEnd++;
         const len = runEnd - runStart;
-        const ramp = RAMPS[key[ch]];
+        const spec = key[ch];
+        const flat = spec.endsWith(':flat');
+        const ramp = RAMPS[flat ? spec.slice(0, -5) : spec];
         for (let x = runStart; x < runEnd; x++) {
-          const t = len > 1 ? (x - runStart) / (len - 1) : 0.3;
-          const tone = ramp[shadeIndex(t, ramp.length)];
+          let toneIdx;
+          if (flat) {
+            /* flat surfaces (floors, cushions, walls) get a gentle whole-sprite
+               top-lit falloff instead of a per-run cylinder highlight, which
+               would otherwise make every strip read as a rounded rod. */
+            const lightT = 1 - y / h;
+            toneIdx = Math.max(0, Math.min(ramp.length - 1, Math.round(1 + lightT * (ramp.length - 2))));
+          } else {
+            const t = len > 1 ? (x - runStart) / (len - 1) : 0.3;
+            toneIdx = shadeIndex(t, ramp.length);
+          }
+          const tone = ramp[toneIdx];
           const [r, g, b] = hexToRgb(tone);
           const idx = (y * w + x) * 4;
           img.data[idx] = r; img.data[idx + 1] = g; img.data[idx + 2] = b; img.data[idx + 3] = 255;
@@ -77,8 +89,10 @@
     }
 
     ctx.putImageData(img, 0, 0);
-    canvas.style.width = (w * cssScale) + 'px';
-    canvas.style.height = (h * cssScale) + 'px';
+    if (cssScale) {
+      canvas.style.width = (w * cssScale) + 'px';
+      canvas.style.height = (h * cssScale) + 'px';
+    }
   }
 
   window.PixelArt = { paintSprite, RAMPS };
