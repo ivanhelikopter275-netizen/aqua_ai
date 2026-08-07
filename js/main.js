@@ -11,7 +11,7 @@
     ghostCanvas.height = h;
     const ctx = ghostCanvas.getContext('2d');
     ctx.fillStyle = 'rgb(178,30,40)';
-    ctx.font = '900 30px Archivo Black, sans-serif';
+    ctx.font = '900 30px Unbounded, sans-serif';
     ctx.textBaseline = 'middle';
     ctx.textAlign = 'center';
     ctx.fillText('AQUA', w / 2, h / 2 + 2);
