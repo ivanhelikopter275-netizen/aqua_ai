@@ -1,6 +1,12 @@
 (() => {
   'use strict';
 
+  /* ---------- Detailed pixel-art sprites ---------- */
+  document.querySelectorAll('canvas[data-sprite]').forEach(cv => {
+    const sprite = window.SPRITES[cv.dataset.sprite];
+    if (sprite) window.PixelArt.paintSprite(cv, sprite.rows, sprite.key, 3);
+  });
+
   /* ---------- Wordmark pixel-ghost ---------- */
   const wordmark = document.getElementById('wordmark');
   const ghostWrap = document.getElementById('wordmark-ghost');
